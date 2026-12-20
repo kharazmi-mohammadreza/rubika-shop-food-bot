@@ -90,7 +90,12 @@ def _restrict_owner(path: Path) -> None:
 # Master key management
 # ---------------------------------------------------------------------------
 
+def _ensure_dir(vault_dir: Path) -> None:
+    vault_dir.mkdir(parents=True, exist_ok=True)
+
+
 def _load_or_create_master_key(vault_dir: Path) -> bytes:
+    _ensure_dir(vault_dir)
     key_path = vault_dir / ".master_key"
     if key_path.exists():
         return key_path.read_bytes()
