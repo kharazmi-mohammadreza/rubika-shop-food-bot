@@ -1,16 +1,14 @@
 name: CI — Rubika Shop Food Bot
 
-name: CI — Rubika Shop Food Bot
-
 on:
   push:
-  branches:
-  - main
-  - master
+    branches:
+      - main
+      - master
   pull_request:
-  branches:
-  - main
-  - master
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
@@ -22,7 +20,6 @@ jobs:
         python-version: ["3.11", "3.12"]
 
     services:
-      # اگر در آینده Postgres یا Redis اضافه شد، اینجا تعریف می‌شود
 
     steps:
       # ── ۱.checkout کد ──────────────────────────────
