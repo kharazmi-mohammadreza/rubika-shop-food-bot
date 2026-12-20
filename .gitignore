@@ -59,3 +59,12 @@ tests/.pytest_cache/
 
 # ─── Docker ───
 .dockerignore
+
+# ─── Hermes Secret Vault ───
+vault/
+hermes-vault/secrets.db
+hermes-vault/.master_key
+hermes-vault/.vault.lock
+**/secrets.db
+**/.master_key
+**/.vault.lock
