@@ -1,0 +1,75 @@
+name: CI — Rubika Shop Food Bot
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    services:
+      # اگر در آینده Postgres یا Redis اضافه شد، اینجا تعریف می‌شود
+
+    steps:
+      # ── ۱.checkout کد ──────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── ۲.نصب پایتون ───────────────────────────────
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # ── ۳.نصب وابستگی‌ها ───────────────────────────
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # ── ۴.اجرای لنت (اگر flake8/ruff نصب باشد) ─────
+      - name: Lint (optional)
+        run: |
+          if command -v flake8 &>/dev/null; then
+            flake8 app/ tests/ --max-line-length=120 --ignore=E501,W503
+          elif command -v ruff &>/dev/null; then
+            ruff check app/ tests/
+          else
+            echo "No linter installed — skipping"
+          fi
+
+      # ── ۵.اجرای تست‌ها ──────────────────────────────
+      - name: Run test suite
+        env:
+          RUBIKA_TOKEN: "test-token-ci"
+          ADMIN_IDS: "[123456789]"
+          ZARINPAL_MERCHANT_ID: "sandbox-merchant-ci"
+          ZARINPAL_SANDBOX: "True"
+          DB_PATH: ":memory:"
+          LOG_LEVEL: "WARNING"
+        run: |
+          python -m pytest tests/ -v --tb=short
+
+      # ── ۶.ساخت تصویر Docker (فقط روی main/master) ──
+      - name: Build Docker image
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        run: |
+          docker build -t rubika-shop-food-bot:${{ github.sha }} .
+
+      # ── ۷.ارسال نتایج به سمری گیت‌هاب ─────────────
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.python-version }}
+          path: |
+            logs/*.log
+            .pytest_cache/

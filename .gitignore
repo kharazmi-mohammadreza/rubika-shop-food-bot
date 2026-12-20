@@ -1,0 +1,61 @@
+# .gitignore — Rubika Shop Food Bot
+# این فایل گ hétérogن 다루어를 می‌کند تا فایل‌های حساس و موقت در Git ثبت نشوند.
+
+# ─── محیطی ───
+.env
+.env.local
+.env.production
+.env.development
+
+# ─── پایتون ───
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+.Python
+env/
+venv/
+.venv/
+env.bak/
+venv.bak/
+
+# ─── دیتابیس و لاگ ───
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+logs/
+data/*.db
+data/*.sqlite
+
+# ─── سیستم عامل ───
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Git / IDE ───
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── ساخت و بک‌آپ ───
+build/
+dist/
+*.egg-info/
+*.egg
+.backup*.db
+backup_*.db
+
+# ─── تست ───
+.pytest_cache/
+.coverage
+htmlcov/
+.xml
+toxic-report.xml
+tests/.pytest_cache/
+
+# ─── Docker ───
+.dockerignore
