@@ -1,0 +1,23 @@
+# Core
+rubpy==7.3.5
+
+# Configuration
+pydantic>=2.0
+pydantic-settings>=2.0
+python-dotenv>=1.0
+
+# Database
+aiosqlite>=0.19
+
+# Async
+aiohttp>=3.9
+
+# Security
+bleach>=6.0
+
+# Monitoring (optional)
+# sentry-sdk>=2.0
+
+# Testing
+pytest>=7.0
+pytest-asyncio>=0.23

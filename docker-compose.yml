@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rubika-bot
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  db-backup:
+    image: busybox:latest
+    container_name: db-backup
+    command: >
+      sh -c "sleep 3600 &&
+             echo 'Backup at $(date)' &&
+             sqlite3 /app/data/bot.db .backup /app/data/backup_$(date +%Y%m%d_%H%M%S).db &&
+             exit"
+    volumes:
+      - ./data:/app/data
+    restart: "no"
+
+volumes:
+  bot-data:
+
+networks:
+  default:
+    name: rubika-network
